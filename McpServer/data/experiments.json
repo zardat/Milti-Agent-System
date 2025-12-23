@@ -1,0 +1,60 @@
+{
+  "experiments": [
+    {
+      "run_id": "exp-2025-09-14",
+      "model": "resnet50",
+      "accuracy": 0.842,
+      "loss": 0.418,
+      "dataset": "imagenet100",
+      "parameters": {
+        "learning_rate": 0.001,
+        "batch_size": 64,
+        "epochs": 30
+      },
+      "notes": "Baseline training run with standard augmentations."
+    },
+    {
+      "run_id": "exp-2025-09-22",
+      "model": "resnet50",
+      "accuracy": 0.867,
+      "loss": 0.371,
+      "dataset": "imagenet100",
+      "parameters": {
+        "learning_rate": 0.0007,
+        "batch_size": 64,
+        "epochs": 32,
+        "weight_decay": 0.0001
+      },
+      "notes": "Tweaked learning rate schedule and added weight decay warmup."
+    },
+    {
+      "run_id": "exp-2025-10-05",
+      "model": "efficientnet-b2",
+      "accuracy": 0.893,
+      "loss": 0.332,
+      "dataset": "imagenet100",
+      "parameters": {
+        "learning_rate": 0.0005,
+        "batch_size": 48,
+        "epochs": 28,
+        "dropout": 0.2
+      },
+      "notes": "Switch to EfficientNet backbone with dropout tuned for regularization."
+    },
+    {
+      "run_id": "exp-2025-10-18",
+      "model": "vit-base",
+      "accuracy": 0.907,
+      "loss": 0.295,
+      "dataset": "imagenet100",
+      "parameters": {
+        "learning_rate": 0.0003,
+        "batch_size": 32,
+        "epochs": 25,
+        "patch_size": 16
+      },
+      "notes": "Vision Transformer experiment with smaller batch size due to memory limits."
+    }
+  ]
+}
+

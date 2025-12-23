@@ -1,0 +1,55 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	dialogue_agent(dialogue_agent)
+	intent_agent(intent_agent)
+	parser_agent(parser_agent)
+	chat_supervisor(chat_supervisor)
+	orchestrator(orchestrator)
+	mcp_gateway(mcp_gateway)
+	close_out(close_out)
+	booking_tool(booking_tool)
+	payment_tool(payment_tool)
+	schedule_tool(schedule_tool)
+	cancellation_tool(cancellation_tool)
+	notification_tool(notification_tool)
+	zendesk_api(zendesk_api)
+	ephemeral_store(ephemeral_store)
+	session_store(session_store)
+	long_term_store(long_term_store)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> chat_supervisor;
+	booking_tool --> mcp_gateway;
+	cancellation_tool --> mcp_gateway;
+	chat_supervisor --> dialogue_agent;
+	chat_supervisor --> orchestrator;
+	chat_supervisor --> session_store;
+	dialogue_agent --> ephemeral_store;
+	dialogue_agent --> intent_agent;
+	intent_agent --> parser_agent;
+	long_term_store --> orchestrator;
+	mcp_gateway --> orchestrator;
+	notification_tool --> mcp_gateway;
+	orchestrator -. &nbsp;to_booking&nbsp; .-> booking_tool;
+	orchestrator -. &nbsp;to_cancel&nbsp; .-> cancellation_tool;
+	orchestrator -. &nbsp;to_supervisor&nbsp; .-> chat_supervisor;
+	orchestrator -. &nbsp;to_close_out&nbsp; .-> close_out;
+	orchestrator --> long_term_store;
+	orchestrator -. &nbsp;to_notification&nbsp; .-> notification_tool;
+	orchestrator -. &nbsp;to_payment&nbsp; .-> payment_tool;
+	orchestrator -. &nbsp;to_schedule&nbsp; .-> schedule_tool;
+	orchestrator -. &nbsp;to_zendesk_api&nbsp; .-> zendesk_api;
+	parser_agent --> chat_supervisor;
+	payment_tool --> mcp_gateway;
+	schedule_tool --> mcp_gateway;
+	session_store --> chat_supervisor;
+	zendesk_api --> close_out;
+	close_out --> __end__;
+	ephemeral_store --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

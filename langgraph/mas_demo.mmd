@@ -1,0 +1,53 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	comms_gateway(comms_gateway)
+	safety_gate(safety_gate)
+	chat_supervisor(chat_supervisor)
+	dialogue_agent(dialogue_agent)
+	intent_agent(intent_agent)
+	parser_agent(parser_agent)
+	planner(planner)
+	reasoner(reasoner)
+	orchestrator(orchestrator)
+	mcp_gateway(mcp_gateway)
+	zendesk_api(zendesk_api)
+	close_out(close_out)
+	ephemeral_store(ephemeral_store)
+	session_store(session_store)
+	episodic_store(episodic_store)
+	long_term_store(long_term_store)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> comms_gateway;
+	chat_supervisor --> dialogue_agent;
+	chat_supervisor --> planner;
+	chat_supervisor --> session_store;
+	close_out --> long_term_store;
+	comms_gateway --> safety_gate;
+	dialogue_agent --> ephemeral_store;
+	dialogue_agent --> intent_agent;
+	intent_agent --> episodic_store;
+	intent_agent --> parser_agent;
+	long_term_store --> orchestrator;
+	mcp_gateway --> orchestrator;
+	orchestrator -. &nbsp;to_supervisor&nbsp; .-> chat_supervisor;
+	orchestrator -. &nbsp;to_close_out&nbsp; .-> close_out;
+	orchestrator --> episodic_store;
+	orchestrator --> long_term_store;
+	orchestrator -. &nbsp;to_mcp&nbsp; .-> mcp_gateway;
+	orchestrator -. &nbsp;to_zendesk&nbsp; .-> zendesk_api;
+	parser_agent --> chat_supervisor;
+	planner --> reasoner;
+	reasoner --> orchestrator;
+	safety_gate --> chat_supervisor;
+	session_store --> chat_supervisor;
+	zendesk_api --> close_out;
+	ephemeral_store --> __end__;
+	episodic_store --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

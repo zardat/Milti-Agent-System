@@ -1,0 +1,16 @@
+{
+  "last_intent": {
+    "name": "track_provider",
+    "confidence": 0.55,
+    "slots": {
+      "order_id": "1234"
+    },
+    "rationale": "Matched keyword: track"
+  },
+  "last_action": {
+    "order_id": "1234",
+    "status": null,
+    "message": "Provider status: delayed.",
+    "price": 0.0
+  }
+}

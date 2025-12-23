@@ -1,0 +1,26 @@
+digraph multiagent_architecture {
+  rankdir=LR;
+  subgraph cluster_chat { label="Chat Layer"; START; dialogue_agent; intent_agent; parser_agent; chat_supervisor; }
+  subgraph cluster_orch { label="Orchestration"; orchestrator; }
+  subgraph cluster_mcp { label="MCP Layer"; mcp_gateway; }
+  subgraph cluster_tools { label="Tool Agents"; booking_tool; payment_tool; schedule_tool; cancellation_tool; notification_tool; }
+  END [shape=doublecircle];
+  START -> dialogue_agent;
+  dialogue_agent -> intent_agent;
+  intent_agent -> parser_agent;
+  parser_agent -> chat_supervisor;
+  chat_supervisor -> orchestrator;
+  orchestrator -> dialogue_agent [label="to_chat"];
+  orchestrator -> booking_tool [label="to_booking"];
+  orchestrator -> payment_tool [label="to_payment"];
+  orchestrator -> schedule_tool [label="to_schedule"];
+  orchestrator -> cancellation_tool [label="to_cancel"];
+  orchestrator -> notification_tool [label="to_notification"];
+  orchestrator -> END [label="end"];
+  booking_tool -> mcp_gateway;
+  payment_tool -> mcp_gateway;
+  schedule_tool -> mcp_gateway;
+  cancellation_tool -> mcp_gateway;
+  notification_tool -> mcp_gateway;
+  mcp_gateway -> orchestrator;
+}
